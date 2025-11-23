@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>크로스워드 퍼즐</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>크로스워드 퍼즐</h1>
+            <div id="settings-container">
+                <!-- 설정 UI가 여기에 동적으로 추가됩니다. -->
+            </div>
+        </header>
+
+        <main id="main-content" class="hidden">
+            <div id="puzzle-wrapper">
+                <table id="puzzle-grid"></table>
+            </div>
+            <div id="hints-wrapper">
+                <h2>힌트</h2>
+                <div id="across-hints">
+                    <h3>가로</h3>
+                    <ul id="across-list"></ul>
+                </div>
+                <div id="down-hints">
+                    <h3>세로</h3>
+                    <ul id="down-list"></ul>
+                </div>
+            </div>
+        </main>
+
+        <footer id="control-panel" class="hidden">
+            <div id="timer-wrapper">
+                <span>남은 시간:</span>
+                <span id="timer">15:00</span>
+                <button id="pause-btn">일시정지</button>
+            </div>
+            <div id="input-wrapper">
+                <select id="clue-number-select"></select>
+                <select id="direction-select">
+                    <option value="across">가로</option>
+                    <option value="down">세로</option>
+                </select>
+                <input type="text" id="word-input" placeholder="단어를 입력하세요...">
+                <button id="submit-btn">입력</button>
+            </div>
+            <div id="score-wrapper">
+                <span>점수:</span>
+                <span id="score">0</span>
+            </div>
+        </footer>
+    </div>
+
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-content">
+            <h2 id="modal-title"></h2>
+            <p id="modal-message"></p>
+            <div id="highscore-input-wrapper" class="hidden">
+                <input type="text" id="player-name" placeholder="이름을 입력하세요">
+                <button id="save-score-btn">점수 저장</button>
+            </div>
+            <button id="restart-btn">새 게임 시작</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
